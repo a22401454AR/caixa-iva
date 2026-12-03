@@ -218,7 +218,7 @@ async function handleFiles(files, source) {
         created.push(doc);
       } catch (e) {
         console.error(e);
-        toast(`Não foi possível ler ${file.name}: ${e.message}`, true);
+        toast(`Não foi possível ler ${file.name}: ${e?.message || e?.name || 'erro desconhecido'}`, true);
       }
     }
     await save();

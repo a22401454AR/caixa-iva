@@ -1,5 +1,5 @@
 ﻿// Service worker: guarda a aplicaÃ§Ã£o em cache para funcionar sem internet (sÃ³ em https ou localhost).
-const CACHE = 'caixa-iva-v2';
+const CACHE = 'caixa-iva-v3';
 const FILES = [
   './', './index.html', './css/app.css', './manifest.webmanifest',
   './js/app.js', './js/fiscal.js', './js/db.js', './js/capture.js', './js/saft.js', './js/export.js', './js/demo.js',

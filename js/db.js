@@ -57,17 +57,38 @@ export function saveState(state) {
   return tx('kv', 'readwrite', st => { st.put(state, 'state'); });
 }
 
-export function putFile(rec) {
-  return tx('files', 'readwrite', st => { st.put(rec); });
+// Os ficheiros são guardados como ArrayBuffer (alguns Safari/WebKit não aceitam Blob no IndexedDB).
+const BLOB_KEYS = ['preview', 'original'];
+async function packRec(rec) {
+  const out = { ...rec };
+  for (const k of BLOB_KEYS) {
+    const v = rec[k];
+    if (v && typeof v === 'object' && typeof v.arrayBuffer === 'function') out[k] = { __blob: await v.arrayBuffer(), type: v.type || '' };
+  }
+  return out;
 }
-export function getFile(id) {
-  return tx('files', 'readonly', st => reqP(st.get(id)));
+function unpackRec(rec) {
+  if (!rec) return rec;
+  const out = { ...rec };
+  for (const k of BLOB_KEYS) {
+    const v = rec[k];
+    if (v && v.__blob) out[k] = new Blob([v.__blob], { type: v.type });
+  }
+  return out;
+}
+
+export async function putFile(rec) {
+  const packed = await packRec(rec);
+  return tx('files', 'readwrite', st => { st.put(packed); });
+}
+export async function getFile(id) {
+  return unpackRec(await tx('files', 'readonly', st => reqP(st.get(id))));
 }
 export function deleteFile(id) {
   return tx('files', 'readwrite', st => { st.delete(id); });
 }
-export function allFiles() {
-  return tx('files', 'readonly', st => reqP(st.getAll()));
+export async function allFiles() {
+  return (await tx('files', 'readonly', st => reqP(st.getAll()))).map(unpackRec);
 }
 export async function clearAll() {
   await tx('kv', 'readwrite', st => { st.clear(); });

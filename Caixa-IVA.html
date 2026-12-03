@@ -10442,7 +10442,7 @@ globalThis.__loadPdfjs = async function () {
     mod
   ));
 
-  // ../../../../../../../../Desktop/app-restaurante/js/fiscal.js
+  // js/fiscal.js
   var REGIONS = {
     "PT": { name: "Continente", rates: { RED: 6, INT: 13, NOR: 23, ISE: 0 } },
     "PT-AC": { name: "A\xE7ores", rates: { RED: 4, INT: 9, NOR: 16, ISE: 0 } },
@@ -11013,7 +11013,7 @@ globalThis.__loadPdfjs = async function () {
   var CLOSING_RESULT = { balanced: "Sem diferen\xE7a (quadra)", surplus: "Sobra de caixa", shortage: "Falha / quebra de caixa" };
   var DISCLAIMER = "Esta aplica\xE7\xE3o \xE9 uma ferramenta de controlo interno e de pr\xE9-apuramento. Os valores apresentados n\xE3o substituem a declara\xE7\xE3o peri\xF3dica de IVA nem a valida\xE7\xE3o pelo Contabilista Certificado, respons\xE1vel pelo apuramento fiscal oficial junto da Autoridade Tribut\xE1ria.";
 
-  // ../../../../../../../../Desktop/app-restaurante/js/db.js
+  // js/db.js
   var DB_NAME = "caixa-iva-restaurante";
   var DB_VERSION = 1;
   var dbPromise = null;
@@ -11072,21 +11072,40 @@ globalThis.__loadPdfjs = async function () {
       st.put(state2, "state");
     });
   }
-  function putFile(rec) {
+  var BLOB_KEYS = ["preview", "original"];
+  async function packRec(rec) {
+    const out = { ...rec };
+    for (const k of BLOB_KEYS) {
+      const v = rec[k];
+      if (v && typeof v === "object" && typeof v.arrayBuffer === "function") out[k] = { __blob: await v.arrayBuffer(), type: v.type || "" };
+    }
+    return out;
+  }
+  function unpackRec(rec) {
+    if (!rec) return rec;
+    const out = { ...rec };
+    for (const k of BLOB_KEYS) {
+      const v = rec[k];
+      if (v && v.__blob) out[k] = new Blob([v.__blob], { type: v.type });
+    }
+    return out;
+  }
+  async function putFile(rec) {
+    const packed = await packRec(rec);
     return tx("files", "readwrite", (st) => {
-      st.put(rec);
+      st.put(packed);
     });
   }
-  function getFile(id) {
-    return tx("files", "readonly", (st) => reqP(st.get(id)));
+  async function getFile(id) {
+    return unpackRec(await tx("files", "readonly", (st) => reqP(st.get(id))));
   }
   function deleteFile(id) {
     return tx("files", "readwrite", (st) => {
       st.delete(id);
     });
   }
-  function allFiles() {
-    return tx("files", "readonly", (st) => reqP(st.getAll()));
+  async function allFiles() {
+    return (await tx("files", "readonly", (st) => reqP(st.getAll()))).map(unpackRec);
   }
   async function clearAll() {
     await tx("kv", "readwrite", (st) => {
@@ -11103,7 +11122,7 @@ globalThis.__loadPdfjs = async function () {
     }
   }
 
-  // ../../../../../../../../Desktop/app-restaurante/js/capture.js
+  // js/capture.js
   var import_meta = {};
   var pdfjsPromise = null;
   function loadPdfjs() {
@@ -11224,7 +11243,7 @@ globalThis.__loadPdfjs = async function () {
     return { id: randomId(), name: file.name || "foto.jpg", type: "image", preview, createdAt: (/* @__PURE__ */ new Date()).toISOString() };
   }
 
-  // ../../../../../../../../Desktop/app-restaurante/js/saft.js
+  // js/saft.js
   var MECH = { NU: "cash", CC: "card", CD: "card", DE: "mbway", MB: "other", TB: "other", CH: "other", OU: "other" };
   function child(el, tag) {
     if (!el) return null;
@@ -11310,7 +11329,7 @@ globalThis.__loadPdfjs = async function () {
     };
   }
 
-  // ../../../../../../../../Desktop/app-restaurante/js/export.js
+  // js/export.js
   var eur = (c) => c === null || c === void 0 ? null : Math.round(c) / 100;
   var MONEY = "#,##0.00 [$\u20AC-816]";
   function sheet(rows, widths, moneyCols = []) {
@@ -11471,7 +11490,7 @@ globalThis.__loadPdfjs = async function () {
     return "\uFEFF" + rows.map((r) => r.map(cell).join(";")).join("\r\n");
   }
 
-  // ../../../../../../../../Desktop/app-restaurante/js/demo.js
+  // js/demo.js
   function nif(prefix8) {
     let sum = 0;
     for (let i = 0; i < 8; i++) sum += +prefix8[i] * (9 - i);
@@ -11586,7 +11605,7 @@ globalThis.__loadPdfjs = async function () {
     };
   }
 
-  // ../../../../../../../../Desktop/app-restaurante/js/app.js
+  // js/app.js
   var state;
   var $ = (s, r = document) => r.querySelector(s);
   var $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -11838,7 +11857,7 @@ globalThis.__loadPdfjs = async function () {
           created.push(doc);
         } catch (e) {
           console.error(e);
-          toast(`N\xE3o foi poss\xEDvel ler ${file.name}: ${e.message}`, true);
+          toast(`N\xE3o foi poss\xEDvel ler ${file.name}: ${e?.message || e?.name || "erro desconhecido"}`, true);
         }
       }
       await save();
