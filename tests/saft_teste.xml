@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AuditFile xmlns="urn:OECD:StandardAuditFile-Tax:PT_1.04_01">
+  <Header>
+    <AuditFileVersion>1.04_01</AuditFileVersion>
+    <CompanyID>512345678</CompanyID>
+    <TaxRegistrationNumber>512345678</TaxRegistrationNumber>
+    <CompanyName>Restaurante Teste, Lda</CompanyName>
+    <StartDate>2026-10-01</StartDate>
+    <EndDate>2026-10-31</EndDate>
+    <ProductID>POS Teste/Empresa Teste</ProductID>
+    <SoftwareCertificateNumber>9999</SoftwareCertificateNumber>
+  </Header>
+  <SourceDocuments>
+    <SalesInvoices>
+      <NumberOfEntries>3</NumberOfEntries>
+      <Invoice>
+        <InvoiceNo>FS A/1</InvoiceNo>
+        <DocumentStatus><InvoiceStatus>N</InvoiceStatus></DocumentStatus>
+        <InvoiceDate>2026-10-02</InvoiceDate>
+        <InvoiceType>FS</InvoiceType>
+        <Line><LineNumber>1</LineNumber><CreditAmount>20.00</CreditAmount><Tax><TaxType>IVA</TaxType><TaxCountryRegion>PT</TaxCountryRegion><TaxCode>INT</TaxCode><TaxPercentage>13</TaxPercentage></Tax></Line>
+        <Line><LineNumber>2</LineNumber><CreditAmount>5.00</CreditAmount><Tax><TaxType>IVA</TaxType><TaxCountryRegion>PT</TaxCountryRegion><TaxCode>NOR</TaxCode><TaxPercentage>23</TaxPercentage></Tax></Line>
+        <DocumentTotals><TaxPayable>3.75</TaxPayable><NetTotal>25.00</NetTotal><GrossTotal>28.75</GrossTotal>
+          <Payment><PaymentMechanism>NU</PaymentMechanism><PaymentAmount>28.75</PaymentAmount><PaymentDate>2026-10-02</PaymentDate></Payment></DocumentTotals>
+      </Invoice>
+      <Invoice>
+        <InvoiceNo>FS A/2</InvoiceNo>
+        <DocumentStatus><InvoiceStatus>N</InvoiceStatus></DocumentStatus>
+        <InvoiceDate>2026-10-02</InvoiceDate>
+        <InvoiceType>FS</InvoiceType>
+        <Line><LineNumber>1</LineNumber><CreditAmount>40.00</CreditAmount><Tax><TaxType>IVA</TaxType><TaxCountryRegion>PT</TaxCountryRegion><TaxCode>INT</TaxCode><TaxPercentage>13</TaxPercentage></Tax></Line>
+        <DocumentTotals><TaxPayable>5.20</TaxPayable><NetTotal>40.00</NetTotal><GrossTotal>45.20</GrossTotal>
+          <Payment><PaymentMechanism>CC</PaymentMechanism><PaymentAmount>45.20</PaymentAmount><PaymentDate>2026-10-02</PaymentDate></Payment></DocumentTotals>
+      </Invoice>
+      <Invoice>
+        <InvoiceNo>FS A/3</InvoiceNo>
+        <DocumentStatus><InvoiceStatus>A</InvoiceStatus></DocumentStatus>
+        <InvoiceDate>2026-10-03</InvoiceDate>
+        <InvoiceType>FS</InvoiceType>
+        <Line><LineNumber>1</LineNumber><CreditAmount>999.00</CreditAmount><Tax><TaxType>IVA</TaxType><TaxCountryRegion>PT</TaxCountryRegion><TaxCode>NOR</TaxCode><TaxPercentage>23</TaxPercentage></Tax></Line>
+        <DocumentTotals><TaxPayable>229.77</TaxPayable><NetTotal>999.00</NetTotal><GrossTotal>1228.77</GrossTotal></DocumentTotals>
+      </Invoice>
+    </SalesInvoices>
+  </SourceDocuments>
+</AuditFile>

@@ -1,0 +1,47 @@
+CAIXA & IVA – RESTAURANTE (protótipo, Fase 1)
+=============================================
+
+COMO ABRIR (forma simples, sem instalar nada)
+- Fazer duplo clique em "Caixa-IVA.html". Abre no browser (Chrome ou Edge) e funciona sem internet.
+  Este ficheiro sozinho é a app completa: pode ser enviado a outra pessoa só ele.
+  Os dados ficam guardados nesse browser desse computador.
+
+COMO ABRIR (com servidor, para usar também no telemóvel na mesma rede)
+1. Fazer duplo clique em "iniciar.bat" (precisa do Node.js instalado).
+   Abre uma janela preta (o servidor) e o browser em http://localhost:8080
+   Manter a janela preta aberta enquanto se usa a app.
+   Na primeira vez o Windows pode perguntar se permite o acesso à rede: escolher "Redes privadas" e permitir.
+
+2. No telemóvel (ligado à MESMA rede Wi-Fi que o computador):
+   abrir no browser o endereço "No telemóvel" que aparece na janela preta (ex.: http://192.168.1.20:8080).
+   Para ficar como uma app: menu do browser > "Adicionar ao ecrã principal".
+
+PRIMEIROS PASSOS
+- Engrenagem (canto superior direito): indicar o nome, o NIF do restaurante e o regime de IVA (mensal/trimestral).
+- Para experimentar: "Carregar dados de exemplo" (dados fictícios).
+
+O QUE FAZ
+- Compras: foto da fatura/talão ou importação de PDF com leitura automática do QR Code AT
+  (NIF, nº, data, ATCUD, bases e IVA por taxa, total). Ecrã de revisão obrigatório; sem QR,
+  os campos são preenchidos à mão e ficam assinalados. Controlo de duplicados.
+- Classificação por categoria com dedutibilidade (gasóleo 50%, gasolina 0%, viaturas de turismo,
+  representação…). IVA não dedutível quando a fatura não tem o NIF do restaurante.
+- Pagamentos: Por pagar / Pago / Parcial, com data e meio obrigatórios; pagar várias faturas de uma vez;
+  alertas de faturas vencidas e de pagamentos em numerário (≥ 1.000 € / ≥ 3.000 €).
+- Vendas: registo por taxa (manual ou resumo do POS) e importação do SAF-T (PT).
+- IVA: apuramento por taxa (6/13/23/isento), saldo a pagar ou a recuperar, crédito transitado e alertas.
+- Caixa: fecho diário com fundo de maneio, conferência papel vs sistema, faturas pagas pela caixa,
+  contagem de notas/moedas, sobra/quebra e justificação obrigatória.
+- Exportação: Excel completo e relatório para imprimir/guardar em PDF, para o contabilista.
+
+IMPORTANTE
+- Os dados ficam guardados no browser de cada dispositivo (o telemóvel e o computador NÃO sincronizam).
+  Usar "Cópia de segurança" para guardar ou passar dados entre dispositivos.
+- Ainda não faz: OCR de texto sem QR, receção automática por e-mail, consulta de NIF online,
+  importação do e-Fatura, sincronização na cloud e Open Banking (fases seguintes do plano).
+- Ferramenta de controlo interno e pré-apuramento. Não substitui a declaração periódica de IVA
+  nem a validação pelo Contabilista Certificado.
+
+PASTAS
+- js/fiscal.js   regras fiscais e cálculos (testes: "npm test")
+- tests/         testes automáticos, uma imagem de fatura com QR e um SAF-T de teste
